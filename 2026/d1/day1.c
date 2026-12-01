@@ -8,7 +8,6 @@ void swap(int* a, int* b) {
 }
 
 int partition(int arr1[], int arr2[], int low, int high) {
-
   // Initialize pivot to be the first element
   int p = arr1[low];
   int i = low;
@@ -19,7 +18,7 @@ int partition(int arr1[], int arr2[], int low, int high) {
     // Find the first element greater than
     // the pivot (from starting)
     while (arr1[i] <= p && i <= high - 1) {
-        i++;
+      i++;
     }
 
     // Find the first element smaller than
@@ -40,7 +39,6 @@ int partition(int arr1[], int arr2[], int low, int high) {
 
 void quicksort(int arr1[], int arr2[], int low, int high) {
   if (low < high) {
-
     // call partition function to find Partition Index
     int pi = partition(arr1,arr2, low, high);
 
@@ -112,9 +110,6 @@ int main(int argc, char* argv[]) {
     printf("%d: %d\n", ids[i], id_count[i]);
   }
 
-  // Sort the ID array first to make the largest IDs bubble
-  // Then sort the counts to find the most common ids
-  quicksort(ids, id_count, 0, arr_count - 1);
   quicksort(id_count, ids, 0, arr_count - 1);
 
   printf("post\n");
@@ -125,7 +120,12 @@ int main(int argc, char* argv[]) {
   int id1 = ids[arr_count - 1];
   int id2 = ids[arr_count - 2];
   int id3 = ids[arr_count - 3];
-  printf("Solution: %d\n", id1*id2*id3);
+  printf("Solution to part 1: %d\n", id1*id2*id3);
+
+  id1 = ids[0];
+  id2 = ids[1];
+  id3 = ids[2];
+  printf("Solution to part 2: %d\n", id1*id2*id3);
 
   return 0;
 }
