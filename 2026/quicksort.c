@@ -1,11 +1,10 @@
 void swap(int* a, int* b) {
-    int temp = *a;
-    *a = *b;
-    *b = temp;
+  int temp = *a;
+  *a = *b;
+  *b = temp;
 }
 
 int partition(int arr[], int low, int high) {
-
   // Initialize pivot to be the first element
   int p = arr[low];
   int i = low;
@@ -16,7 +15,7 @@ int partition(int arr[], int low, int high) {
     // Find the first element greater than
     // the pivot (from starting)
     while (arr[i] <= p && i <= high - 1) {
-        i++;
+      i++;
     }
 
     // Find the first element smaller than
@@ -35,7 +34,6 @@ int partition(int arr[], int low, int high) {
 
 void quickSort(int arr[], int low, int high) {
   if (low < high) {
-
     // call partition function to find Partition Index
     int pi = partition(arr, low, high);
 
