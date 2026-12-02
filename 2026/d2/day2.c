@@ -9,6 +9,7 @@ void swap(char* a, char* b) {
 }
 
 #define BUFFER_SIZE 1024
+#define WAYPOINTS_LEN 6
 int main(int argc, char *argv[]) {
   char input[BUFFER_SIZE];
 
@@ -21,15 +22,21 @@ int main(int argc, char *argv[]) {
     return 1;
   }
 
-  char waypoints[6] = {'r', 'o', 'y', 'g', 'b', 'v'};
+  const char waypoints[WAYPOINTS_LEN] = {'r', 'o', 'y', 'g', 'b', 'v'};
 
   // Part 1
   uint32_t moved = 0;
 
   for (char* curr = input; *curr != '\n' && *curr != '\0'; curr++) {
+    for (int i = 0; i < WAYPOINTS_LEN; i++) if (waypoints[i] == *curr) goto valid;
+
+    printf("File contains a char not in the waypoint set");
+    return 1;
+
+  valid:
     for (int i = moved + 1; 1; i++) {
       moved++;
-      if (waypoints[i % 6] == *curr) break;
+      if (waypoints[i % WAYPOINTS_LEN] == *curr) break;
     }
   }
 
@@ -43,7 +50,7 @@ int main(int argc, char *argv[]) {
     char largest_step_char;
 
   repeat_check:
-    largest_step_char = waypoints[(((moved % 6) - passes) + 6) % 6];
+    largest_step_char = waypoints[(((moved % WAYPOINTS_LEN) - passes) + WAYPOINTS_LEN) % WAYPOINTS_LEN];
     for (char* c = curr; *c != '\n' && *c != '\0'; c++) {
       if (*c == largest_step_char) {
         swap(curr, c);
@@ -52,13 +59,13 @@ int main(int argc, char *argv[]) {
     }
 
     passes++;
-    if (passes < 6)
+    if (passes < WAYPOINTS_LEN)
       goto repeat_check;
 
   largest_step_swapped:
     for (int i = moved + 1; 1; i++) {
       moved++;
-      if (waypoints[i % 6] == *curr) break;
+      if (waypoints[i % WAYPOINTS_LEN] == *curr) break;
     }
   }
 
