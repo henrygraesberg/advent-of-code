@@ -17,8 +17,13 @@ int main(int argc, char *argv[]) {
     printf("Usage: %s [input_filename]\n", argv[0]);
     return 0;
   }
-  if (readfile(argv[1], input, BUFFER_SIZE) != 0) {
-    printf("Error opening file %s\n", argv[1]);
+  int bytes_read;
+  if ((bytes_read = readfile(argv[1], input, BUFFER_SIZE)) != 0) {
+    if (bytes_read == -1)
+      printf("Error opening file %s\n", argv[1]);
+    if (bytes_read > 0)
+      printf("File %s too large for the buffer\n", argv[1]);
+
     return 1;
   }
 
